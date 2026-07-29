@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Vocabulary Builder – SpeakAI{% endblock %}
+{% block content %}
+<div class="app-shell">
+  {% set active_page = 'vocabulary' %}
+  {% include "_sidebar.html" %}
+
+  <main class="main-content">
+    <div class="page-head">
+      <div>
+        <h1>Vocabulary Builder</h1>
+        <p>Words saved from your AI feedback, ready for review.</p>
+      </div>
+    </div>
+
+    {% if word_of_day %}
+    <div class="glass-card wod-hero">
+      <span class="eyebrow"><i class="fa-solid fa-star"></i> Word of the Day</span>
+      <h2 style="margin:10px 0 6px;">{{ word_of_day.word }}</h2>
+      {% if word_of_day.meaning %}<p class="text-dim">{{ word_of_day.meaning }}</p>{% endif %}
+      {% if word_of_day.example_sentence %}<p style="font-style:italic; color:var(--text-faint); margin-top:10px;">"{{ word_of_day.example_sentence }}"</p>{% endif %}
+    </div>
+    {% endif %}
+
+    {% if words %}
+      <div class="vocab-grid">
+        {% for w in words %}
+        <div class="glass-card vocab-card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+            <div class="word">{{ w.word }}</div>
+            <button class="btn btn-danger btn-sm" style="padding:4px 10px;" onclick="deleteWord({{ w.id }}, this)"><i class="fa-solid fa-trash"></i></button>
+          </div>
+          {% if w.pronunciation %}<div class="pron">{{ w.pronunciation }}</div>{% endif %}
+          {% if w.meaning %}<div class="meaning">{{ w.meaning }}</div>{% endif %}
+          {% if w.example_sentence %}<div class="example">"{{ w.example_sentence }}"</div>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="glass-card empty-state">
+        <i class="fa-solid fa-book-open"></i>
+        <p>No saved words yet. Save vocabulary suggestions from your practice feedback to build your list here.</p>
+      </div>
+    {% endif %}
+  </main>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+async function deleteWord(id, btn) {
+  try {
+    const res = await fetch(`/api/vocabulary/${id}`, { method: "DELETE" });
+    if (!res.ok) throw new Error("Could not delete word");
+    btn.closest(".vocab-card").remove();
+    showToast("Word removed", "success");
+  } catch (e) {
+    showToast(e.message, "error");
+  }
+}
+</script>
+{% endblock %}

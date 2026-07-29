@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Practice History – SpeakAI{% endblock %}
+{% block content %}
+<div class="app-shell">
+  {% set active_page = 'history' %}
+  {% include "_sidebar.html" %}
+
+  <main class="main-content">
+    <div class="page-head">
+      <div>
+        <h1>Practice History</h1>
+        <p>Every session you've completed, with full transcripts and scores.</p>
+      </div>
+    </div>
+
+    <form class="history-search" method="GET">
+      <div class="input-wrap" style="flex:1; position:relative;">
+        <i class="fa-solid fa-magnifying-glass" style="position:absolute; left:16px; top:50%; transform:translateY(-50%); color:var(--text-faint);"></i>
+        <input class="form-control" style="padding-left:44px;" type="text" name="q" placeholder="Search by topic or transcript..." value="{{ query }}">
+      </div>
+      <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+
+    {% if sessions %}
+      {% for s in sessions %}
+      <div class="glass-card history-item" onclick="openSession({{ s.id }})">
+        <div>
+          <div class="topic">{{ s.topic }}</div>
+          <div class="snippet">{{ s.transcript }}</div>
+          <div class="meta">{{ s.created_at.strftime('%b %d, %Y · %I:%M %p') }} · {{ (s.duration_seconds // 60) }} min {{ s.duration_seconds % 60 }}s</div>
+        </div>
+        <div class="history-scores">
+          <div class="score-badge {{ 'high' if s.overall_score >= 75 else ('mid' if s.overall_score >= 50 else 'low') }}">{{ s.overall_score | round | int }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <div class="glass-card empty-state">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        <p>{{ 'No sessions match your search.' if query else 'No practice sessions yet. Start speaking to build your history.' }}</p>
+      </div>
+    {% endif %}
+  </main>
+</div>
+
+<div class="modal-backdrop" id="sessionModal">
+  <div class="glass-card modal-box" id="sessionModalContent">
+    <button class="modal-close" onclick="closeSession()"><i class="fa-solid fa-xmark"></i></button>
+    <div id="sessionModalBody"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+async function openSession(id) {
+  const modal = document.getElementById("sessionModal");
+  const body = document.getElementById("sessionModalBody");
+  modal.classList.add("open");
+  body.innerHTML = '<div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><p>Loading...</p></div>';
+
+  try {
+    const res = await fetch(`/api/session/${id}`);
+    const s = await res.json();
+    if (!res.ok) throw new Error(s.error || "Failed to load session");
+
+    body.innerHTML = `
+      <h2 style="margin-bottom:6px;">${s.topic}</h2>
+      <p class="text-dim" style="font-size:0.85rem; margin-bottom:20px;">${s.created_at} · CEFR ${s.scores.cefr}</p>
+      <div class="result-score-ring" style="margin-bottom:20px;">
+        <div class="score-item"><div class="val" style="position:static;">${Math.round(s.scores.grammar)}</div><div class="lbl">Grammar</div></div>
+        <div class="score-item"><div class="val" style="position:static;">${Math.round(s.scores.vocabulary)}</div><div class="lbl">Vocabulary</div></div>
+        <div class="score-item"><div class="val" style="position:static;">${Math.round(s.scores.fluency)}</div><div class="lbl">Fluency</div></div>
+        <div class="score-item"><div class="val" style="position:static;">${Math.round(s.scores.confidence)}</div><div class="lbl">Confidence</div></div>
+      </div>
+      <div class="feedback-block">
+        <h4>Transcript</h4>
+        <p style="font-size:0.88rem; color:var(--text-dim); line-height:1.7;">${s.transcript}</p>
+      </div>
+      <div class="feedback-block">
+        <h4>Feedback</h4>
+        <p style="font-size:0.88rem; color:var(--text-dim); line-height:1.7;">${s.feedback.overall_feedback || ""}</p>
+      </div>
+    `;
+  } catch (e) {
+    body.innerHTML = `<div class="empty-state"><i class="fa-solid fa-triangle-exclamation"></i><p>${e.message}</p></div>`;
+  }
+}
+
+function closeSession() {
+  document.getElementById("sessionModal").classList.remove("open");
+}
+document.getElementById("sessionModal").addEventListener("click", (e) => {
+  if (e.target.id === "sessionModal") closeSession();
+});
+</script>
+{% endblock %}

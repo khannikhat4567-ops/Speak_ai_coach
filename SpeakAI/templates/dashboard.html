@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+{% block title %}Dashboard – SpeakAI{% endblock %}
+{% block content %}
+<div class="app-shell">
+  {% set active_page = 'dashboard' %}
+  {% include "_sidebar.html" %}
+
+  <main class="main-content">
+    <div class="page-head">
+      <div>
+        <h1>Welcome back, {{ current_user.name.split(' ')[0] }} 👋</h1>
+        <p>Here's how your English speaking is progressing.</p>
+      </div>
+      <a href="{{ url_for('practice.speak') }}" class="btn btn-primary"><i class="fa-solid fa-microphone"></i> Start Practice</a>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="glass-card kpi-card">
+        <div class="top">
+          <div class="kpi-icon" style="background:rgba(251,146,60,0.15);color:#fb923c;"><i class="fa-solid fa-fire"></i></div>
+        </div>
+        <div class="val">{{ current_user.current_streak }} days</div>
+        <div class="lbl">Current streak</div>
+      </div>
+      <div class="glass-card kpi-card">
+        <div class="top">
+          <div class="kpi-icon" style="background:rgba(59,130,246,0.15);color:var(--primary);"><i class="fa-solid fa-clock"></i></div>
+        </div>
+        <div class="val">{{ total_minutes }}</div>
+        <div class="lbl">Minutes practiced</div>
+      </div>
+      <div class="glass-card kpi-card">
+        <div class="top">
+          <div class="kpi-icon" style="background:rgba(139,92,246,0.15);color:var(--secondary);"><i class="fa-solid fa-star"></i></div>
+        </div>
+        <div class="val">{{ averages.overall }}</div>
+        <div class="lbl">Overall score</div>
+      </div>
+      <div class="glass-card kpi-card">
+        <div class="top">
+          <div class="kpi-icon" style="background:rgba(34,197,94,0.15);color:var(--success);"><i class="fa-solid fa-list-check"></i></div>
+        </div>
+        <div class="val">{{ session_count }}</div>
+        <div class="lbl">Sessions completed</div>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="glass-card chart-card">
+        <h3>Score trend (last 10 sessions)</h3>
+        <canvas id="trendChart"></canvas>
+      </div>
+      <div class="glass-card chart-card">
+        <h3>Skill breakdown</h3>
+        <canvas id="radarChart"></canvas>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="glass-card chart-card">
+        <h3>Practice minutes — last 7 days</h3>
+        <canvas id="minutesChart"></canvas>
+      </div>
+      <div class="glass-card chart-card">
+        <h3>Score distribution</h3>
+        <canvas id="doughnutChart"></canvas>
+      </div>
+    </div>
+
+    <div class="two-col-grid">
+      <div class="glass-card list-card">
+        <h3>Recent sessions</h3>
+        {% if recent_sessions %}
+          {% for s in recent_sessions %}
+          <div class="session-row">
+            <div>
+              <div class="topic">{{ s.topic }}</div>
+              <div class="meta">{{ s.created_at.strftime('%b %d, %Y') }} · {{ s.cefr_level }}</div>
+            </div>
+            <div class="score-badge {{ 'high' if s.overall_score >= 75 else ('mid' if s.overall_score >= 50 else 'low') }}">{{ s.overall_score | round | int }}</div>
+          </div>
+          {% endfor %}
+        {% else %}
+          <div class="empty-state">
+            <i class="fa-solid fa-microphone-slash"></i>
+            <p>No sessions yet. Start your first practice to see it here.</p>
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="glass-card list-card">
+        <h3>Achievements</h3>
+        {% if achievements %}
+          {% for a in achievements %}
+          <div class="achievement-chip">
+            <div class="ic"><i class="fa-solid {{ a.icon }}"></i></div>
+            <div>
+              <div class="title">{{ a.title }}</div>
+              <div class="desc">{{ a.description }}</div>
+            </div>
+          </div>
+          {% endfor %}
+        {% else %}
+          <div class="empty-state">
+            <i class="fa-solid fa-trophy"></i>
+            <p>Complete sessions to unlock achievements.</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </main>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<script>
+Chart.defaults.color = "#9ca3af";
+Chart.defaults.font.family = "Inter";
+
+const trendCtx = document.getElementById("trendChart");
+new Chart(trendCtx, {
+  type: "line",
+  data: {
+    labels: {{ trend_labels | tojson }},
+    datasets: [{
+      label: "Overall Score",
+      data: {{ trend_scores | tojson }},
+      borderColor: "#3b82f6",
+      backgroundColor: "rgba(59,130,246,0.15)",
+      fill: true,
+      tension: 0.4,
+      pointBackgroundColor: "#3b82f6",
+    }]
+  },
+  options: {
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { min: 0, max: 100, grid: { color: "rgba(255,255,255,0.05)" } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+const radarCtx = document.getElementById("radarChart");
+new Chart(radarCtx, {
+  type: "radar",
+  data: {
+    labels: ["Grammar", "Vocabulary", "Fluency", "Confidence"],
+    datasets: [{
+      label: "Average score",
+      data: [{{ averages.grammar }}, {{ averages.vocabulary }}, {{ averages.fluency }}, {{ averages.confidence }}],
+      borderColor: "#8b5cf6",
+      backgroundColor: "rgba(139,92,246,0.2)",
+      pointBackgroundColor: "#8b5cf6",
+    }]
+  },
+  options: {
+    plugins: { legend: { display: false } },
+    scales: {
+      r: {
+        min: 0, max: 100,
+        grid: { color: "rgba(255,255,255,0.08)" },
+        angleLines: { color: "rgba(255,255,255,0.08)" },
+        pointLabels: { color: "#f3f4f6" },
+        ticks: { display: false }
+      }
+    }
+  }
+});
+
+const minutesCtx = document.getElementById("minutesChart");
+new Chart(minutesCtx, {
+  type: "bar",
+  data: {
+    labels: {{ daily_labels | tojson }},
+    datasets: [{
+      label: "Minutes",
+      data: {{ daily_minutes | tojson }},
+      backgroundColor: "#06b6d4",
+      borderRadius: 6,
+    }]
+  },
+  options: {
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { grid: { color: "rgba(255,255,255,0.05)" } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+const doughnutCtx = document.getElementById("doughnutChart");
+new Chart(doughnutCtx, {
+  type: "doughnut",
+  data: {
+    labels: ["Grammar", "Vocabulary", "Fluency", "Confidence"],
+    datasets: [{
+      data: [{{ averages.grammar }}, {{ averages.vocabulary }}, {{ averages.fluency }}, {{ averages.confidence }}],
+      backgroundColor: ["#3b82f6", "#8b5cf6", "#06b6d4", "#22c55e"],
+      borderWidth: 0,
+    }]
+  },
+  options: {
+    plugins: { legend: { position: "bottom", labels: { boxWidth: 10, padding: 16 } } },
+    cutout: "68%",
+  }
+});
+</script>
+{% endblock %}

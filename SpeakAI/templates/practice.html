@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Speaking Practice – SpeakAI{% endblock %}
+{% block content %}
+<div class="app-shell">
+  {% set active_page = 'practice' %}
+  {% include "_sidebar.html" %}
+
+  <main class="main-content">
+    <div class="page-head">
+      <div>
+        <h1>AI Speaking Practice</h1>
+        <p>Speak naturally — SpeakAI transcribes and analyzes your English in real time.</p>
+      </div>
+    </div>
+
+    <div class="practice-layout">
+      <div class="glass-card speak-card">
+        <div class="topic-banner">
+          <div>
+            <div class="label">Today's Topic</div>
+            <p id="topicText">{{ topic }}</p>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="newTopicBtn"><i class="fa-solid fa-shuffle"></i> New Topic</button>
+        </div>
+
+        <div class="mic-zone">
+          <button class="mic-btn" id="micBtn"><i class="fa-solid fa-microphone"></i></button>
+          <div class="mic-status" id="micStatus">Tap the mic and start speaking</div>
+          <div class="wave-bars" id="waveBars" style="display:none;">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="timer-display" id="timerDisplay" style="display:none;">00:00</div>
+        </div>
+
+        <div class="transcript-box" id="transcriptBox">Your live transcript will appear here as you speak...</div>
+
+        <!-- Typing fallback for when speech recognition is unavailable -->
+        <div id="typingFallback" style="display:none; margin-top:16px;">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+            <i class="fa-solid fa-keyboard" style="color:var(--accent);"></i>
+            <span style="font-size:0.88rem; color:var(--text-dim); font-weight:500;">Type or paste your text instead</span>
+          </div>
+          <textarea id="typingArea" class="form-control" style="padding-left:16px; min-height:120px; resize:vertical; line-height:1.7; font-size:0.93rem;" placeholder="Type what you want to say about the topic above..."></textarea>
+        </div>
+
+        <div style="display:flex; gap:12px; margin-top:24px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn btn-ghost" id="toggleModeBtn"><i class="fa-solid fa-keyboard"></i> <span id="toggleModeText">Type Instead</span></button>
+          <button class="btn btn-ghost" id="clearBtn"><i class="fa-solid fa-rotate-left"></i> Clear</button>
+          <button class="btn btn-primary btn-lg" id="analyzeBtn" disabled><i class="fa-solid fa-wand-magic-sparkles"></i> Analyze My Speaking</button>
+        </div>
+        <p class="text-dim" id="browserWarning" style="margin-top:16px; font-size:0.82rem; display:none;">
+          <i class="fa-solid fa-triangle-exclamation"></i> Your browser doesn't support the Web Speech API. Try Chrome or Edge for speech recognition.
+        </p>
+      </div>
+
+      <div class="glass-card results-card" id="resultsCard">
+        <div class="empty-state">
+          <i class="fa-solid fa-chart-line"></i>
+          <p>Your AI feedback will appear here after you analyze a session.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const ALL_TOPICS = {{ all_topics | tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/practice.js') }}"></script>
+{% endblock %}

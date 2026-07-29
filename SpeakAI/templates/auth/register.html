@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Sign Up – SpeakAI{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="glass-card auth-card">
+    <a href="{{ url_for('main.landing') }}" class="brand"><span class="orb-mini"></span> SpeakAI</a>
+    <h1>Create your account</h1>
+    <p class="sub">Start speaking with confidence today — it's free.</p>
+
+    <form method="POST" action="{{ url_for('auth.register') }}">
+      <div class="form-group">
+        <label>Full Name</label>
+        <div class="input-wrap">
+          <i class="fa-solid fa-user"></i>
+          <input class="form-control" type="text" name="name" placeholder="Jane Doe" value="{{ name or '' }}" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <div class="input-wrap">
+          <i class="fa-solid fa-envelope"></i>
+          <input class="form-control" type="email" name="email" placeholder="you@example.com" value="{{ email or '' }}" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <div class="input-wrap">
+          <i class="fa-solid fa-lock"></i>
+          <input class="form-control" type="password" name="password" placeholder="At least 6 characters" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <div class="input-wrap">
+          <i class="fa-solid fa-lock"></i>
+          <input class="form-control" type="password" name="confirm_password" placeholder="Repeat password" required>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block btn-lg" style="margin-top: 10px;">Create Account</button>
+    </form>
+
+    <div class="auth-footer-link">Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a></div>
+  </div>
+</div>
+{% endblock %}

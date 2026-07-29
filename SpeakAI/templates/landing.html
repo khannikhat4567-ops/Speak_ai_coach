@@ -1,0 +1,464 @@
+{% extends "base.html" %}
+{% block title %}SpeakAI – Master Spoken English with AI & Cosmic Real-Time Coaching{% endblock %}
+{% block content %}
+
+<!-- Cosmic Animated Canvas Background -->
+<canvas id="cosmicCanvas"></canvas>
+
+<!-- Background Ambient Glowing Orbs -->
+<div class="ambient-glow glow-1"></div>
+<div class="ambient-glow glow-2"></div>
+<div class="ambient-glow glow-3"></div>
+
+<!-- NAVIGATION -->
+<nav class="navbar">
+  <div class="container">
+    <a href="{{ url_for('main.landing') }}" class="brand">
+      <span class="orb-mini"></span>
+      <span class="brand-text">Speak<span class="text-gradient">AI</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="#features"><i class="fa-solid fa-layer-group"></i> Features</a>
+      <a href="#how-it-works"><i class="fa-solid fa-route"></i> How It Works</a>
+      <a href="#demo"><i class="fa-solid fa-wand-magic-sparkles"></i> Live Demo</a>
+      <a href="#testimonials"><i class="fa-solid fa-comments"></i> Reviews</a>
+      <a href="#pricing"><i class="fa-solid fa-tags"></i> Pricing</a>
+      <a href="#faq"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <a href="{{ url_for('auth.login') }}" class="btn btn-ghost btn-sm">Log In</a>
+      <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-sm btn-glow">Start Free <i class="fa-solid fa-arrow-right"></i></a>
+      <button class="nav-toggle" id="heroNavToggle" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="particles-field" id="particlesField"></div>
+  <div class="container hero-content">
+    <div class="hero-text-col" data-aos="fade-right" data-aos-duration="1000">
+      <span class="eyebrow glow-badge" data-aos="zoom-in" data-aos-delay="100">
+        <i class="fa-solid fa-sparkles spark-icon"></i> Next-Gen AI Voice & Fluency Coach
+      </span>
+      <h1 class="hero-title" data-aos="fade-up" data-aos-delay="200">
+        Speak English <span class="text-gradient dynamic-shine">fluently</span>, guided by real-time AI intelligence
+      </h1>
+      <p class="lead" data-aos="fade-up" data-aos-delay="300">
+        Master real spoken conversations out loud. Get instant feedback on grammar, vocabulary, pronunciation, filler words, and confidence score — boosted by Gemini AI.
+      </p>
+      <div class="hero-ctas" data-aos="fade-up" data-aos-delay="400">
+        <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg btn-glow">
+          <i class="fa-solid fa-microphone-lines"></i> Start Speaking Free
+        </a>
+        <a href="#demo" class="btn btn-ghost btn-lg btn-glass-hover">
+          <i class="fa-solid fa-circle-play"></i> Watch Interactive Demo
+        </a>
+      </div>
+      <div class="hero-trust" data-aos="fade-up" data-aos-delay="500">
+        <span><i class="fa-solid fa-circle-check text-accent"></i> No Credit Card Required</span>
+        <span><i class="fa-solid fa-circle-check text-accent"></i> Free Forever Tier</span>
+        <span><i class="fa-solid fa-circle-check text-accent"></i> Powered by Gemini 2.0 AI</span>
+      </div>
+    </div>
+
+    <!-- Hero Cosmic AI Orb Visualizer -->
+    <div class="orb-wrap-container" data-aos="zoom-in" data-aos-duration="1200" data-aos-delay="200">
+      <div class="orb-aura-ring ring-1"></div>
+      <div class="orb-aura-ring ring-2"></div>
+      <div class="orb-aura-ring ring-3"></div>
+      
+      <!-- Energy Streak Beams (Image 2 style) -->
+      <div class="energy-beam streak-1"></div>
+      <div class="energy-beam streak-2"></div>
+      <div class="energy-beam streak-3"></div>
+      
+      <div class="orb-wrap">
+        <div class="ai-orb" id="aiOrb">
+          <div class="orb-core"></div>
+          <div class="orb-sparkles"></div>
+        </div>
+      </div>
+      
+      <!-- Floating Score Badges -->
+      <div class="floating-badge badge-top-right" data-aos="fade-down" data-aos-delay="600">
+        <div class="badge-icon"><i class="fa-solid fa-bolt text-warning"></i></div>
+        <div>
+          <div class="badge-val">98% Fluency</div>
+          <div class="badge-lbl">Pronunciation & Pace</div>
+        </div>
+      </div>
+      
+      <div class="floating-badge badge-bottom-left" data-aos="fade-up" data-aos-delay="700">
+        <div class="badge-icon"><i class="fa-solid fa-wand-magic-sparkles text-accent"></i></div>
+        <div>
+          <div class="badge-val">CEFR B2 → C1</div>
+          <div class="badge-lbl">+320 New Synonyms</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFINITE MARQUEE STRIPS (INFINITE EFFECT) -->
+<section class="infinite-marquee-section">
+  <!-- Track 1: Moving Left (Brands & Tech) -->
+  <div class="marquee-wrapper">
+    <div class="marquee-head-label"><i class="fa-solid fa-shield-halved"></i> Trusted by learners from leading organizations</div>
+    <div class="marquee-track marquee-track-left">
+      {% set brands = ["Duolingo", "Grammarly", "Google Gemini AI", "ChatGPT", "Linear", "Notion", "Vercel", "OpenAI", "Preply", "Coursera", "Duolingo", "Grammarly", "Google Gemini AI", "ChatGPT", "Linear", "Notion", "Vercel", "OpenAI", "Preply", "Coursera"] %}
+      {% for b in brands %}
+      <div class="marquee-item brand-item">
+        <i class="fa-solid fa-sparkles text-primary"></i> <span>{{ b }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Track 2: Moving Right (Feature Highlights & Live Stats) -->
+  <div class="marquee-wrapper margin-top-sm">
+    <div class="marquee-track marquee-track-right">
+      {% set highlights = [
+        ("🔥 120,000+ Practice Sessions Completed", "badge-purple"),
+        ("⚡ Instant Grammar & Syntax Corrections", "badge-cyan"),
+        ("🎯 CEFR Level Progress Analytics", "badge-pink"),
+        ("🗣️ Real-time Mic Speech Transcription", "badge-blue"),
+        ("✨ 4.9/5 Rating from 45,000+ Learners", "badge-amber"),
+        ("💡 Rich Synonym & Vocabulary Expander", "badge-green"),
+        ("🔥 120,000+ Practice Sessions Completed", "badge-purple"),
+        ("⚡ Instant Grammar & Syntax Corrections", "badge-cyan"),
+        ("🎯 CEFR Level Progress Analytics", "badge-pink"),
+        ("🗣️ Real-time Mic Speech Transcription", "badge-blue"),
+        ("✨ 4.9/5 Rating from 45,000+ Learners", "badge-amber"),
+        ("💡 Rich Synonym & Vocabulary Expander", "badge-green")
+      ] %}
+      {% for text, cls in highlights %}
+      <div class="marquee-item chip-item {{ cls }}">
+        <span>{{ text }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- STATS SECTION -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="glass-card stat-card" data-aos="zoom-in" data-aos-delay="100">
+        <div class="stat-icon-wrap"><i class="fa-solid fa-comments"></i></div>
+        <div class="num"><span data-counter="120" data-suffix="K+">0</span></div>
+        <div class="label">Practice Sessions Completed</div>
+      </div>
+      <div class="glass-card stat-card" data-aos="zoom-in" data-aos-delay="200">
+        <div class="stat-icon-wrap"><i class="fa-solid fa-users"></i></div>
+        <div class="num"><span data-counter="45" data-suffix="K+">0</span></div>
+        <div class="label">Active Global Learners</div>
+      </div>
+      <div class="glass-card stat-card" data-aos="zoom-in" data-aos-delay="300">
+        <div class="stat-icon-wrap"><i class="fa-solid fa-chart-line-up"></i></div>
+        <div class="num"><span data-counter="98" data-suffix="%">0</span></div>
+        <div class="label">Boosted Speaking Confidence</div>
+      </div>
+      <div class="glass-card stat-card" data-aos="zoom-in" data-aos-delay="400">
+        <div class="stat-icon-wrap"><i class="fa-solid fa-star"></i></div>
+        <div class="num"><span data-counter="4.9" data-suffix="/5">0</span></div>
+        <div class="label">Average User Rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE DEMO INTERACTIVE PREVIEW SECTION -->
+<section id="demo" class="demo-section">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <span class="eyebrow"><i class="fa-solid fa-play"></i> Interactive Preview</span>
+      <h2>Experience Real-Time AI Speech Analysis</h2>
+      <p>Watch how SpeakAI transcribes, evaluates, and corrects your speech live as you talk.</p>
+    </div>
+
+    <div class="glass-card demo-card" data-aos="flip-up" data-aos-duration="1000">
+      <div class="demo-header">
+        <div class="demo-status">
+          <span class="status-dot pulse"></span>
+          <span>AI Listening & Analyzing Speech...</span>
+        </div>
+        <div class="demo-controls">
+          <span class="badge-pill"><i class="fa-solid fa-microphone text-error"></i> LIVE MIC ACTIVE</span>
+        </div>
+      </div>
+
+      <div class="demo-waveform-box">
+        <div class="waveform-bars" id="waveformSim">
+          <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+          <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+          <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+          <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        </div>
+        <p class="transcript-sim">
+          "I think that practice speaking English everyday is <span class="txt-highlight-err">very importance</span> for my career growth."
+        </p>
+      </div>
+
+      <div class="demo-feedback-grid">
+        <div class="feedback-box box-grammar" data-aos="fade-right" data-aos-delay="200">
+          <div class="fb-title"><i class="fa-solid fa-spell-check text-warning"></i> Grammar Correction</div>
+          <p class="fb-text">Instead of <em>"very importance"</em>, say <strong>"very important"</strong> (adjective form required).</p>
+        </div>
+        <div class="feedback-box box-vocab" data-aos="fade-up" data-aos-delay="300">
+          <div class="fb-title"><i class="fa-solid fa-lightbulb text-accent"></i> Vocabulary Enhancement</div>
+          <p class="fb-text">Try richer synonyms: <em>"crucial"</em>, <em>"essential"</em>, or <em>"pivotal"</em> for career advancement.</p>
+        </div>
+        <div class="feedback-box box-score" data-aos="fade-left" data-aos-delay="400">
+          <div class="fb-title"><i class="fa-solid fa-gauge-high text-success"></i> Instant Fluency Score</div>
+          <div class="score-display">
+            <span class="score-num">92</span>
+            <span class="score-max">/100</span>
+            <span class="score-tag">Great Pace & Clarity!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES SECTION -->
+<section id="features">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <span class="eyebrow"><i class="fa-solid fa-layer-group"></i> Cutting-Edge Features</span>
+      <h2>Everything you need to speak English naturally</h2>
+      <p>A full speaking-practice engine designed to build fluency, precision, and unshakeable confidence.</p>
+    </div>
+    
+    <div class="features-grid">
+      {% set features = [
+        ("fa-microphone-lines", "Live Speech Transcription", "Speak naturally into your mic and see your speech transcribed instantly with high precision.", "fade-up", 100),
+        ("fa-spell-check", "Instant Grammar Correction", "Every grammatical mistake is highlighted with clear explanations and native speaker alternatives.", "fade-up", 200),
+        ("fa-book-open", "Vocabulary Expander", "Discover rich, formal, and idiomatic synonyms for words you tend to repeat often.", "fade-up", 300),
+        ("fa-wave-square", "Fluency & Pace Scoring", "Objective metrics on speaking tempo, hesitation pauses, filler words (um, uh), and flow.", "fade-up", 400),
+        ("fa-comments", "AI Conversation Partner", "Engage in natural interactive dialogues on topics like business, travel, tech, or IELTS.", "fade-up", 500),
+        ("fa-chart-line-up", "Visual Progress Dashboard", "Track your fluency score improvements over days, weeks, and months with interactive charts.", "fade-up", 600)
+      ] %}
+      {% for icon, title, desc, aos_type, aos_delay in features %}
+      <div class="glass-card feature-card glowing-hover" data-aos="{{ aos_type }}" data-aos-delay="{{ aos_delay }}">
+        <div class="feature-icon"><i class="fa-solid {{ icon }}"></i></div>
+        <h3>{{ title }}</h3>
+        <p>{{ desc }}</p>
+        <div class="feature-link">Explore feature <i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS (PROCESS TIMELINE) -->
+<section id="how-it-works" class="process-section">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <span class="eyebrow"><i class="fa-solid fa-route"></i> Simple Process</span>
+      <h2>How SpeakAI Transforms Your Speaking Skills</h2>
+      <p>Four simple steps to transform hesitations into natural, confident English speech.</p>
+    </div>
+    
+    <div class="steps-row">
+      <div class="connecting-line"></div>
+      {% set steps = [
+        ("01", "Select a Topic", "Choose from curated daily practice prompts, IELTS scenarios, or speak freely.", "fade-right", 100),
+        ("02", "Speak Out Loud", "Hit record and talk naturally. Our web speech engine transcribes your voice live.", "fade-up", 200),
+        ("03", "Receive AI Analysis", "Gemini AI analyzes grammar, vocabulary range, pacing, and filler word frequency.", "fade-up", 300),
+        ("04", "Watch Fluency Rise", "Track your progress on your dashboard and watch your CEFR level move upward.", "fade-left", 400)
+      ] %}
+      {% for num, title, desc, aos_type, aos_delay in steps %}
+      <div class="glass-card step-card" data-aos="{{ aos_type }}" data-aos-delay="{{ aos_delay }}">
+        <div class="step-badge">{{ num }}</div>
+        <h4>{{ title }}</h4>
+        <p>{{ desc }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS SECTION -->
+<section id="testimonials" class="testimonials-section">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <span class="eyebrow"><i class="fa-solid fa-quote-left"></i> Learner Reviews</span>
+      <h2>Loved by learners worldwide</h2>
+      <p>Here is what non-native English speakers say about practicing daily with SpeakAI.</p>
+    </div>
+
+    <div class="testimonial-grid">
+      {% set testis = [
+        ("Priya Sharma", "Software Engineer • B2 to C1", "PS", "The instant grammar feedback helped me eliminate repeated mistakes I didn't even know I was making. Now I speak confidently in team meetings!", "fade-right", 100),
+        ("Marco Torres", "IELTS Candidate • Band 7.5", "MT", "SpeakAI kept me accountable for filler words and hesitation. My IELTS speaking score jumped by a full band score within 6 weeks.", "fade-up", 200),
+        ("Yuki Nakamura", "Product Manager", "YN", "It's like having a dedicated 24/7 native English coach in my browser. I practice 10 minutes every morning before starting my work.", "fade-left", 300)
+      ] %}
+      {% for name, role, initials, quote, aos_type, aos_delay in testis %}
+      <div class="glass-card testimonial-card glowing-hover" data-aos="{{ aos_type }}" data-aos-delay="{{ aos_delay }}">
+        <div class="stars">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <p class="quote">"{{ quote }}"</p>
+        <div class="testimonial-author">
+          <div class="avatar-circle">{{ initials }}</div>
+          <div>
+            <div class="author-name">{{ name }}</div>
+            <div class="author-role">{{ role }}</div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- PRICING SECTION -->
+<section id="pricing" class="pricing-section">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <span class="eyebrow"><i class="fa-solid fa-tags"></i> Transparent Plans</span>
+      <h2>Simple, predictable pricing</h2>
+      <p>Start free today. Upgrade whenever you want unlimited AI speech sessions.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="glass-card price-card" data-aos="zoom-in-right" data-aos-delay="100">
+        <div class="plan-name">Free Starter</div>
+        <div class="amount">$0 <span>/ forever</span></div>
+        <p class="plan-desc">Perfect for testing out AI speaking feedback.</p>
+        <ul class="plan-features">
+          <li><i class="fa-solid fa-check text-success"></i> 5 practice sessions / month</li>
+          <li><i class="fa-solid fa-check text-success"></i> Basic grammar & fluency scores</li>
+          <li><i class="fa-solid fa-check text-success"></i> Daily Vocabulary Prompts</li>
+          <li><i class="fa-solid fa-check text-success"></i> Session history logging</li>
+        </ul>
+        <a href="{{ url_for('auth.register') }}" class="btn btn-ghost btn-block">Get Started Free</a>
+      </div>
+
+      <div class="glass-card price-card featured-plan" data-aos="zoom-in" data-aos-delay="200">
+        <div class="popular-tag"><i class="fa-solid fa-fire"></i> MOST POPULAR</div>
+        <div class="plan-name">Pro Coach</div>
+        <div class="amount">$12 <span>/ month</span></div>
+        <p class="plan-desc">Unlimited AI coaching to achieve rapid fluency.</p>
+        <ul class="plan-features">
+          <li><i class="fa-solid fa-check text-success"></i> Unlimited speech practice sessions</li>
+          <li><i class="fa-solid fa-check text-success"></i> Advanced Gemini 2.0 AI analysis</li>
+          <li><i class="fa-solid fa-check text-success"></i> AI Interactive Conversation Partner</li>
+          <li><i class="fa-solid fa-check text-success"></i> Detailed pronunciation & filler metrics</li>
+          <li><i class="fa-solid fa-check text-success"></i> Full visual progress dashboard</li>
+        </ul>
+        <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-block btn-glow">Start 7-Day Free Trial</a>
+      </div>
+
+      <div class="glass-card price-card" data-aos="zoom-in-left" data-aos-delay="300">
+        <div class="plan-name">Teams & Schools</div>
+        <div class="amount">$39 <span>/ month</span></div>
+        <p class="plan-desc">Empower multi-seat teams & students.</p>
+        <ul class="plan-features">
+          <li><i class="fa-solid fa-check text-success"></i> Everything in Pro plan</li>
+          <li><i class="fa-solid fa-check text-success"></i> Up to 10 learner accounts</li>
+          <li><i class="fa-solid fa-check text-success"></i> Central teacher/admin dashboard</li>
+          <li><i class="fa-solid fa-check text-success"></i> Priority 24/7 dedicated support</li>
+        </ul>
+        <a href="{{ url_for('auth.register') }}" class="btn btn-ghost btn-block">Contact Team Sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ SECTION -->
+<section id="faq" class="faq-section">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <span class="eyebrow"><i class="fa-solid fa-circle-question"></i> Questions</span>
+      <h2>Frequently Asked Questions</h2>
+    </div>
+
+    <div class="faq-list">
+      {% set faqs = [
+        ("Do I need a special microphone or hardware?", "No special hardware required! Any built-in laptop, desktop, or smartphone microphone works effortlessly in modern web browsers.", "fade-up", 100),
+        ("How does SpeakAI evaluate my speaking skills?", "SpeakAI combines web speech recognition with Gemini AI. It analyzes your transcript for grammatical accuracy, vocabulary breadth, filler words, speaking pace, and overall fluency.", "fade-up", 200),
+        ("Is my voice data and transcript private?", "Yes, 100%. Your audio transcripts are stored securely under your private account and are never sold or shared with third parties. You can delete your session logs at any time.", "fade-up", 300),
+        ("Can I practice on mobile devices?", "Absolutely! SpeakAI is fully responsive and optimized for mobile browsers on iOS and Android.", "fade-up", 400)
+      ] %}
+      {% for q, a, aos_type, aos_delay in faqs %}
+      <div class="glass-card faq-item" data-aos="{{ aos_type }}" data-aos-delay="{{ aos_delay }}">
+        <div class="faq-q">
+          <span>{{ q }}</span>
+          <i class="fa-solid fa-chevron-down faq-arrow"></i>
+        </div>
+        <div class="faq-a">
+          <p>{{ a }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER / CALL TO ACTION -->
+<section class="cta-section">
+  <div class="container">
+    <div class="glass-card cta-box" data-aos="zoom-in" data-aos-duration="900">
+      <div class="cta-bg-glow"></div>
+      <h2>Ready to Speak English with Unshakeable Confidence?</h2>
+      <p class="text-dim">Join over 45,000 learners accelerating their spoken fluency with SpeakAI today.</p>
+      <div class="cta-actions">
+        <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg btn-glow">
+          <i class="fa-solid fa-rocket"></i> Get Started Free Today
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="{{ url_for('main.landing') }}" class="brand">
+          <span class="orb-mini"></span>
+          <span class="brand-text">Speak<span class="text-gradient">AI</span></span>
+        </a>
+        <p>Your AI-powered English speaking coach. Practice out loud, receive real-time corrections, and achieve fluency faster.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Product</h5>
+        <a href="#features">Features</a>
+        <a href="#demo">Live Demo</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#how-it-works">How It Works</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Blog</a>
+        <a href="#">Press Kit</a>
+      </div>
+      <div class="footer-col">
+        <h5>Support</h5>
+        <a href="#">Help Center</a>
+        <a href="#">Contact Us</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SpeakAI Inc. All rights reserved.</span>
+      <span>Powered by Flask & Gemini AI</span>
+    </div>
+  </div>
+</footer>
+
+{% endblock %}

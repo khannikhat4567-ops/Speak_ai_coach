@@ -1,0 +1,45 @@
+<aside class="sidebar" id="sidebar">
+  <a href="{{ url_for('main.landing') }}" class="brand"><span class="orb-mini"></span> SpeakAI</a>
+
+  <nav class="sidebar-nav">
+    <a href="{{ url_for('dashboard.index') }}" class="{{ 'active' if active_page == 'dashboard' else '' }}">
+      <i class="fa-solid fa-chart-simple"></i> Dashboard
+    </a>
+    <a href="{{ url_for('practice.speak') }}" class="{{ 'active' if active_page == 'practice' else '' }}">
+      <i class="fa-solid fa-microphone"></i> AI Speaking Practice
+    </a>
+    <a href="{{ url_for('practice.history') }}" class="{{ 'active' if active_page == 'history' else '' }}">
+      <i class="fa-solid fa-clock-rotate-left"></i> Practice History
+    </a>
+    <a href="{{ url_for('practice.vocabulary') }}" class="{{ 'active' if active_page == 'vocabulary' else '' }}">
+      <i class="fa-solid fa-book-open"></i> Vocabulary Builder
+    </a>
+    <a href="{{ url_for('auth.profile') }}" class="{{ 'active' if active_page == 'profile' else '' }}">
+      <i class="fa-solid fa-user-gear"></i> Profile & Settings
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="streak-pill">
+      <i class="fa-solid fa-fire"></i>
+      <div>
+        <div class="n">{{ current_user.current_streak }}-day streak</div>
+      </div>
+    </div>
+    <a href="{{ url_for('auth.logout') }}" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;color:var(--text-dim);font-size:0.92rem;">
+      <i class="fa-solid fa-arrow-right-from-bracket"></i> Log Out
+    </a>
+  </div>
+</aside>
+
+<div class="mobile-topbar container">
+  <button class="nav-toggle" id="navToggle" style="display:block;"><i class="fa-solid fa-bars"></i></button>
+  <a href="{{ url_for('main.landing') }}" class="brand"><span class="orb-mini"></span> SpeakAI</a>
+  <div class="user-menu">
+    <div class="user-avatar" id="userAvatarBtn">{{ current_user.name[:1] | upper }}</div>
+    <div class="user-dropdown" id="userDropdown">
+      <a href="{{ url_for('auth.profile') }}"><i class="fa-solid fa-user"></i> Profile</a>
+      <a href="{{ url_for('auth.logout') }}"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log Out</a>
+    </div>
+  </div>
+</div>
